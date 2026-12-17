@@ -29,6 +29,32 @@ CREATE TABLE IF NOT EXISTS admins (id INTEGER PRIMARY KEY AUTOINCREMENT, usernam
 CREATE TABLE IF NOT EXISTS content (id INTEGER PRIMARY KEY CHECK(id=1), json TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS applications (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, age TEXT NOT NULL, discord TEXT NOT NULL, experience TEXT NOT NULL, motivation TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
 `);
+
+// Admin-Konto beim ersten Start automatisch erstellen
+const adminCount = db.prepare("SELECT COUNT(*) AS count FROM admins").get().count;
+
+if (adminCount === 0) {
+  const username = String(process.env.ADMIN_USERNAME || "").trim();
+  const password = String(process.env.ADMIN_PASSWORD || "");
+
+  if (username && password) {
+    if (password.length < 12) {
+      console.error("ADMIN_PASSWORD muss mindestens 12 Zeichen haben.");
+      process.exit(1);
+    }
+
+    const passwordHash = bcrypt.hashSync(password, 12);
+
+    db.prepare(
+      "INSERT INTO admins (username, password_hash) VALUES (?, ?)"
+    ).run(username, passwordHash);
+
+    console.log("Erstes Admin-Konto wurde erstellt.");
+  } else {
+    console.log("Noch kein Admin-Konto eingerichtet. ADMIN_USERNAME und ADMIN_PASSWORD fehlen.");
+  }
+}
+
 const defaultContent = {
   factionName: "DEINE FRAKTION",
   tagline: "OFFICIAL ROLEPLAY ORGANIZATION",
