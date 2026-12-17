@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0f"><title>Fraktion | FiveM Roleplay</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">F</span><span id="brandName">DEINE FRAKTION</span></a><nav><a href="#about">Über uns</a><a href="#ranks">Ränge</a><a href="#members">Mitglieder</a><a href="#news">News</a><a href="#apply">Bewerbung</a></nav></header>
+  <main>
+    <section class="hero"><div class="hero-shade"></div><div class="hero-content"><p class="eyebrow" id="tagline">OFFICIAL ROLEPLAY ORGANIZATION</p><h1 id="heroName">DEINE FRAKTION</h1><p id="description">Eine starke Gemeinschaft. Ein gemeinsames Ziel.</p><a class="button" href="#about">MEHR ERFAHREN <span>↗</span></a></div><div class="hero-bottom">EST. ROLEPLAY • LOS SANTOS</div></section>
+    <section class="section intro" id="about"><p class="eyebrow">WER WIR SIND</p><h2>Mehr als nur eine <em>Fraktion.</em></h2><p id="aboutText" class="lead"></p><div class="history"><h3>Unsere Geschichte</h3><p id="historyText"></p></div></section>
+    <section class="section muted" id="ranks"><p class="eyebrow">STRUKTUR &amp; DISZIPLIN</p><h2>Unsere <em>Rangordnung</em></h2><div class="cards" id="rankList"></div></section>
+    <section class="section" id="members"><p class="eyebrow">DAS TEAM</p><h2>Unsere <em>Mitglieder</em></h2><div class="cards" id="memberList"></div></section>
+    <section class="section muted" id="news"><p class="eyebrow">AKTUELLES</p><h2>Neuigkeiten</h2><div class="news-list" id="newsList"></div></section>
+    <section class="section rules"><div><p class="eyebrow">KLARE GRUNDSÄTZE</p><h2>Unsere <em>Regeln</em></h2></div><ol id="rulesList"></ol></section>
+    <section class="section apply" id="apply"><p class="eyebrow">WIR SUCHEN VERSTÄRKUNG</p><h2>Werde <em>Teil des Teams.</em></h2><p class="lead">Du möchtest dich bewerben? Fülle das Formular aus. Die Leitung kann deine Bewerbung im Admin-Bereich einsehen.</p>
+      <form id="applicationForm"><div class="form-grid"><label>Dein Name<input name="name" required maxlength="100"></label><label>Dein Alter<input name="age" required maxlength="20"></label><label>Discord-Name<input name="discord" required maxlength="100"></label><label class="wide">Deine RP-Erfahrung<textarea name="experience" required rows="3" maxlength="2000"></textarea></label><label class="wide">Warum möchtest du zu uns?<textarea name="motivation" required rows="4" maxlength="2000"></textarea></label></div><button class="button" type="submit">BEWERBUNG ABSENDEN ↗</button><p id="formMessage" role="status"></p></form>
+    </section>
+  </main>
+  <footer><span id="footerName">DEINE FRAKTION</span><span>FiveM Roleplay · Fiktive Organisation</span><a href="/admin">Admin</a></footer>
+  <script src="/site.js" defer></script>
+</body></html>

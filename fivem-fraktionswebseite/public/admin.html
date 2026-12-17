@@ -1,0 +1,17 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin | Fraktionsverwaltung</title><link rel="stylesheet" href="/admin.css"></head>
+<body><main class="wrap"><a class="back" href="/">← Zur öffentlichen Webseite</a><section id="loginPanel" class="panel narrow"><p class="eyebrow">GESCHÜTZTER BEREICH</p><h1>Admin-Login</h1><p class="muted">Melde dich mit deinem Administrator-Konto an.</p><form id="loginForm"><label>Benutzername<input name="username" required autocomplete="username"></label><label>Passwort<input name="password" type="password" required autocomplete="current-password"></label><button class="primary">Anmelden</button><p id="loginMessage" class="message"></p></form></section>
+<section id="dashboard" hidden><header class="dashhead"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Fraktionsverwaltung</h1><p class="muted">Angemeldet als <b id="adminName"></b></p></div><button id="logout" class="secondary">Abmelden</button></header>
+<div class="tabs"><button class="tab active" data-tab="content">Webseiten-Inhalte</button><button class="tab" data-tab="applications">Bewerbungen</button></div>
+<section id="contentPanel" class="panel"><div class="section-head"><div><h2>Inhalte bearbeiten</h2><p class="muted">Ändere Texte und Listen. Listen werden als einzelne Zeilen bzw. JSON bearbeitet.</p></div><button id="save" class="primary">Änderungen speichern</button></div>
+<div class="fields">
+<label>Fraktionsname<input id="factionName"></label><label>Unterzeile<input id="tagline"></label><label>Akzentfarbe<input id="accent" type="color"></label><label>Kurzbeschreibung<input id="description"></label>
+<label class="full">Über uns<textarea id="about" rows="4"></textarea></label><label class="full">Geschichte<textarea id="history" rows="4"></textarea></label>
+<label class="full">Regeln – eine Regel pro Zeile<textarea id="rules" rows="5"></textarea></label>
+<label class="full">Ränge – JSON-Liste<textarea id="ranks" rows="7"></textarea><small>Beispiel: [{"name":"Anführer","description":"Leitung"}]</small></label>
+<label class="full">Mitglieder – JSON-Liste<textarea id="members" rows="9"></textarea><small>Felder: name, rank, description, image. Bilder kannst du unten hochladen und die URL eintragen.</small></label>
+<label class="full">Neuigkeiten – JSON-Liste<textarea id="news" rows="8"></textarea><small>Felder: title, date, text.</small></label>
+<label class="full">Galerie – JSON-Liste<textarea id="gallery" rows="5"></textarea><small>Vorbereitung für spätere Galerie-Erweiterung.</small></label>
+<div class="full upload"><h3>Bild hochladen</h3><input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif"><button id="upload" class="secondary" type="button">Bild hochladen</button><p id="uploadResult" class="message"></p></div>
+</div><p id="saveMessage" class="message"></p></section>
+<section id="applicationsPanel" class="panel" hidden><div class="section-head"><div><h2>Eingegangene Bewerbungen</h2><p class="muted">Nur Administratoren können diese Angaben sehen.</p></div><button id="refreshApps" class="secondary">Aktualisieren</button></div><div id="applicationList"></div></section>
+</section></main><script src="/admin.js" defer></script></body></html>
